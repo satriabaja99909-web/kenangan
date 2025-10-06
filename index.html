@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan Kita ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="heart-fall-container"></div>
+    
+    <div class="falling-emoji-container"></div> 
+
+    <span class="custom-decor top-left">🌸</span>
+    <span class="custom-decor top-right">✨</span>
+    <span class="custom-decor bottom-left">💖</span>
+    <span class="custom-decor bottom-right">🌟</span>
+    
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    
+    <div class="buildings-container">
+        <div class="building building-1"></div>
+        <div class="building building-2"></div>
+        <div class="building building-3"></div>
+        <div class="building building-4"></div>
+        <div class="building building-5"></div>
+        <div class="building building-6"></div>
+        <div class="building building-7"></div>
+        <div class="building building-8"></div>
+    </div>
+    
+    <div id="login-page" class="page-section">
+        <div class="login-box pin-box">
+            
+            <div class="pin-preview-img">
+                <img src="pin_image.jpg" alt="Preview Gambar">
+                <span class="photo-overlay-decor">🌈</span>
+                <span class="photo-overlay-decor decor-right">🍬</span>
+            </div>
+
+            <p class="pin-message">masukin passwordnya yaa😉</p>
+            
+            <div class="pin-input-display">
+                <input type="password" id="password-display" readonly placeholder="******" maxlength="6">
+            </div>
+            
+            <div class="keypad">
+                <button class="key" onclick="appendPassword('1')">1</button>
+                <button class="key" onclick="appendPassword('2')">2</button>
+                <button class="key" onclick="appendPassword('3')">3</button>
+                <button class="key" onclick="appendPassword('4')">4</button>
+                <button class="key" onclick="appendPassword('5')">5</button>
+                <button class="key" onclick="appendPassword('6')">6</button>
+                <button class="key" onclick="appendPassword('7')">7</button>
+                <button class="key" onclick="appendPassword('8')">8</button>
+                <button class="key" onclick="appendPassword('9')">9</button>
+                <button class="key backspace" onclick="deletePassword()">⌫</button>
+                <button class="key" onclick="appendPassword('0')">0</button>
+                <button class="key check" onclick="checkPassword()">✓</button>
+            </div>
+            
+            <audio id="local-audio-player" src="lagu_kita.mp3" preload="auto" style="display:none;"></audio>
+            <p id="error-message" style="margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div id="letter-content" class="page-section" style="display:none;">
+        <div class="letter-box">
+            <span class="letter-decor star-left">⭐</span>
+            <span class="letter-decor heart-right">💖</span>
+            <h3>🤍Untuk Cindyyy🤍</h3>
+            <p class="letter-date">05 Desember 2024</p>
+            <textarea id="love-letter" readonly>
+Hai Sayangku yang paling gemesin! 🤍
+
+Makasih banyak udah jadi alasan aku senyum setiap hari,
+bahkan pas lagi ngantuk parah sekalipun.
+Kamu itu kayak es krim di hari panas, penyelamat banget! 🍦
+
+Setiap momen bareng kamu itu kayak lagi main game level boss,
+penuh tantangan tapi seru banget dan selalu menang karena ada kamu! 💪
+
+Aku bikin ini spesial buat kamu. Jangan ketawa ya kalau masi jelek bikinnya maklum baru bikin. Aku bikin udah sebisa aku.
+Ini bukti cinta aku yang agak absurd tapi tulus! Ehehe. 😘
+
+Abis ini, klik tombol di bawah buat liat kenangan kita.
+Siap-siap ya, ada banyak kejutan unyu di dalamnya! 🎁
+
+Love,
+Dari cowo kamuu! 🥰
+            </textarea>
+            <button onclick="goToGallery()">Lihat Foto Gemoy!</button>
+            <span class="letter-decor emoji-bottom">😊</span>
+        </div>
+    </div>
+
+    <div id="main-content" class="page-section scrapbook-gallery-wrapper" style="display:none;">
+        
+        <div class="main-header-content">
+            <div class="main-sun"></div> 
+            <h2>Foto kenangan Kita Berdua</h2>
+            <p class="caption-text">Geser terus ke bawah yaa cantikk! ✨</p>
+            <span class="header-decor heart-float">💖</span>
+            <span class="header-decor star-spin">🌟</span>
+        </div>
+
+        <div class="scrapbook-gallery-vertical">
+            
+            <div class="photo-card-wrap"><div class="random-line line-1"></div><div class="random-line line-2"></div><div class="photo-card card-1"><div class="frame"><img src="foto1.jpg" alt="Kenangan 1"></div><span class="decor decor-1">🤍</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-3"></div><div class="random-line line-4"></div><div class="photo-card card-2"><div class="frame"><img src="foto2.jpg" alt="Kenangan 2"></div><span class="decor decor-2">✨</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-5"></div><div class="random-line line-6"></div><div class="photo-card card-3"><div class="frame"><img src="foto3.jpg" alt="Kenangan 3"></div><span class="decor decor-3">🎀</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-7"></div><div class="random-line line-8"></div><div class="photo-card card-4"><div class="frame"><img src="foto4.jpg" alt="Kenangan 4"></div><span class="decor decor-4">🍓</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-9"></div><div class="random-line line-10"></div><div class="photo-card card-5"><div class="frame"><img src="foto5.jpg" alt="Kenangan 5"></div><span class="decor decor-5">💖</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-11"></div><div class="random-line line-12"></div><div class="photo-card card-6"><div class="frame"><img src="foto6.jpg" alt="Kenangan 6"></div><span class="decor decor-6">⭐</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-13"></div><div class="random-line line-14"></div><div class="photo-card card-7"><div class="frame"><img src="foto7.jpg" alt="Kenangan 7"></div><span class="decor decor-7">🌸</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-15"></div><div class="random-line line-16"></div><div class="photo-card card-8"><div class="frame"><img src="foto8.jpg" alt="Kenangan 8"></div><span class="decor decor-8">🌷</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-17"></div><div class="random-line line-18"></div><div class="photo-card card-9"><div class="frame"><img src="foto9.jpg" alt="Kenangan 9"></div><span class="decor decor-9">🌈</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-19"></div><div class="random-line line-20"></div><div class="photo-card card-10"><div class="frame"><img src="foto10.jpg" alt="Kenangan 10"></div><span class="decor decor-10">🐻</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-21"></div><div class="random-line line-22"></div><div class="photo-card card-11"><div class="frame"><img src="foto11.jpg" alt="Kenangan 11"></div><span class="decor decor-11">💌</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-23"></div><div class="random-line line-24"></div><div class="photo-card card-12"><div class="frame"><img src="foto12.jpg" alt="Kenangan 12"></div><span class="decor decor-12">🦋</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-25"></div><div class="random-line line-26"></div><div class="photo-card card-13"><div class="frame"><img src="foto13.jpg" alt="Kenangan 13"></div><span class="decor decor-13">💖</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-27"></div><div class="random-line line-28"></div><div class="photo-card card-14"><div class="frame"><img src="foto14.jpg" alt="Kenangan 14"></div><span class="decor decor-14">🤍</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-29"></div><div class="random-line line-30"></div><div class="photo-card card-15"><div class="frame"><img src="foto15.jpg" alt="Kenangan 15"></div><span class="decor decor-15">🎂</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-31"></div><div class="random-line line-32"></div><div class="photo-card card-16"><div class="frame"><img src="foto16.jpg" alt="Kenangan 16"></div><span class="decor decor-16">🥰</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-33"></div><div class="random-line line-34"></div><div class="photo-card card-17"><div class="frame"><img src="foto17.jpg" alt="Kenangan 17"></div><span class="decor decor-17">🎈</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-35"></div><div class="random-line line-36"></div><div class="photo-card card-18"><div class="frame"><img src="foto18.jpg" alt="Kenangan 18"></div><span class="decor decor-18">💐</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-37"></div><div class="random-line line-38"></div><div class="photo-card card-19"><div class="frame"><img src="foto19.jpg" alt="Kenangan 19"></div><span class="decor decor-19">🍦</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-39"></div><div class="random-line line-40"></div><div class="photo-card card-20"><div class="frame"><img src="foto20.jpg" alt="Kenangan 20"></div><span class="decor decor-20">🎁</span></div></div>
+            <div class="photo-card-wrap"><div class="random-line line-41"></div><div class="random-line line-42"></div><div class="photo-card card-21"><div class="frame"><img src="foto21.jpg" alt="Kenangan 21"></div><span class="decor decor-21">💍</span></div></div>
+            
+        </div>
+        
+        <div class="flying-miniphoto mini-1" style="background-image: url('foto1.jpg');"></div>
+        <div class="flying-miniphoto mini-2" style="background-image: url('foto2.jpg');"></div>
+        <div class="flying-miniphoto mini-3" style="background-image: url('foto3.jpg');"></div>
+        <div class="flying-miniphoto mini-4" style="background-image: url('foto4.jpg');"></div>
+        <div class="flying-miniphoto mini-5" style="background-image: url('foto5.jpg');"></div>
+        <div class="flying-miniphoto mini-6" style="background-image: url('foto6.jpg');"></div>
+        <div class="flying-miniphoto mini-7" style="background-image: url('foto7.jpg');"></div>
+        <div class="flying-miniphoto mini-8" style="background-image: url('foto8.jpg');"></div>
+        <div class="flying-miniphoto mini-9" style="background-image: url('foto9.jpg');"></div>
+        <div class="flying-miniphoto mini-10" style="background-image: url('foto10.jpg');"></div>
+        <div class="flying-miniphoto mini-11" style="background-image: url('foto11.jpg');"></div>
+        <div class="flying-miniphoto mini-12" style="background-image: url('foto12.jpg');"></div>
+        <div class="flying-miniphoto mini-13" style="background-image: url('foto13.jpg');"></div>
+        <div class="flying-miniphoto mini-14" style="background-image: url('foto14.jpg');"></div>
+        <div class="flying-miniphoto mini-15" style="background-image: url('foto15.jpg');"></div>
+        <div class="flying-miniphoto mini-16" style="background-image: url('foto16.jpg');"></div>
+        <div class="flying-miniphoto mini-17" style="background-image: url('foto17.jpg');"></div>
+        <div class="flying-miniphoto mini-18" style="background-image: url('foto18.jpg');"></div>
+        <div class="flying-miniphoto mini-19" style="background-image: url('foto19.jpg');"></div>
+        <div class="flying-miniphoto mini-20" style="background-image: url('foto20.jpg');"></div>
+        <div class="flying-miniphoto mini-21" style="background-image: url('foto21.jpg');"></div>
+        
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Memastikan audio terpicu saat interaksi pertama
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('local-audio-player');
+            if (audio) {
+                document.body.addEventListener('click', () => {
+                    audio.play().catch(e => console.log("Audio play prevented:", e));
+                }, { once: true });
+            }
+        });
+    </script>
+</body>
+</html>
