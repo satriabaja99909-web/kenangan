@@ -1,0 +1,452 @@
+/* =========================================== */
+/* FONT FACE & WARNA DASAR (PINK) */
+/* =========================================== */
+
+@font-face {
+    font-family: 'Airfool';
+    src: url('Airfool.ttf') format('truetype'),
+         url('Airfool.woff') format('woff'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    background: linear-gradient(to bottom, #B3E5FC 0%, #E1F5FE 100%); 
+    font-family: 'Airfool', cursive;
+    color: #FF69B4; 
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Kunci Scroll Horizontal */
+    overflow-y: scroll; 
+    text-align: center;
+    min-height: 100vh;
+    position: relative; 
+    padding-bottom: 0; 
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23E91E63" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+}
+
+/* ------------------------------------------- */
+/* PARTIKEL HATI BERJATUHAN (Background) & DEKORASI SUDUT (TETAP FIXED) */
+/* ------------------------------------------- */
+.heart-fall-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+.heart-fall-container::before, .heart-fall-container::after { content: ''; position: absolute; background-color: #E91E63; border-radius: 50%; animation: fallHearts linear infinite; }
+.heart-fall-container::before { width: 15px; height: 15px; top: -15px; left: 10%; animation-duration: 10s; opacity: 0.8; }
+.heart-fall-container::after { width: 10px; height: 10px; top: -10px; left: 80%; animation-duration: 8s; opacity: 0.6; animation-delay: 2s; }
+@keyframes fallHearts { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+.custom-decor { position: fixed; font-size: 3em; z-index: 20; opacity: 0.7; text-shadow: 0 0 5px rgba(255, 255, 255, 0.7); animation: pulseScale 3s ease-in-out infinite alternate; }
+.top-left { top: 15px; left: 15px; color: #FFC0CB; transform: rotate(-15deg); }
+.top-right { top: 15px; right: 15px; color: #E0509C; transform: rotate(10deg); animation-delay: 0.5s; }
+.bottom-left { bottom: 15px; left: 15px; color: #F8BBD0; transform: rotate(20deg); animation-delay: 1s; }
+.bottom-right { bottom: 15px; right: 15px; color: #FF69B4; transform: rotate(-8deg); animation-delay: 1.5s; }
+@keyframes pulseScale { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* ------------------------------------------- */
+/* BACKGROUND ANIMASI: AWAN & BANGUNAN (Ikut Scroll - position: absolute) */
+/* ------------------------------------------- */
+.cloud { background: #fff; border-radius: 100px; position: absolute; opacity: 0.9; animation: moveClouds linear infinite; z-index: 2; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); }
+.cloud-1 { width: 150px; height: 50px; top: 50px; animation-duration: 25s; left: -10%; }
+.cloud-2 { width: 180px; height: 60px; top: 120px; animation-duration: 30s; left: -40%; animation-delay: 5s;}
+.cloud-3 { width: 200px; height: 70px; top: 200px; animation-duration: 35s; left: -20%; animation-delay: 10s;}
+.cloud-4 { width: 120px; height: 40px; top: 80px; animation-duration: 28s; right: -15%; animation-delay: 2s;}
+.cloud-5 { width: 220px; height: 80px; top: 280px; animation-duration: 40s; right: -5%; animation-delay: 7s;}
+@keyframes moveClouds { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 250px)); } }
+
+.buildings-container { position: absolute; bottom: 0; left: 0; width: 100%; height: 250px; overflow: hidden; z-index: 1; filter: blur(1.5px); opacity: 0.9; background: transparent; }
+.building { position: absolute; bottom: 0; background: #FFC0CB; opacity: 0.8; border-radius: 5px 5px 0 0; }
+.building-1 { width: 60px; height: 150px; left: 10%; animation: floatBuilding 7s ease-in-out infinite alternate; }
+.building-2 { width: 80px; height: 200px; left: 25%; background: #FFB6C1; animation: floatBuilding 6s ease-in-out infinite alternate; animation-delay: 1s; }
+.building-3 { width: 50px; height: 120px; left: 40%; background: #FFE4E1; animation: floatBuilding 8s ease-in-out infinite alternate; animation-delay: 0.5s; }
+.building-4 { width: 90px; height: 180px; left: 55%; background: #FFC0CB; animation: floatBuilding 7.5s ease-in-out infinite alternate; animation-delay: 2s; }
+.building-5 { width: 70px; height: 160px; left: 70%; background: #FFB6C1; animation: floatBuilding 6.5s ease-in-out infinite alternate; animation-delay: 1.2s; }
+.building-6 { width: 45px; height: 100px; left: 5%; background: #FFE4E1; animation: floatBuilding 8.5s ease-in-out infinite alternate; animation-delay: 0.7s; }
+.building-7 { width: 100px; height: 220px; left: 85%; background: #FFC0CB; animation: floatBuilding 6s ease-in-out infinite alternate; animation-delay: 2.5s; }
+.building-8 { width: 75px; height: 140px; left: 30%; background: #FFE4E1; animation: floatBuilding 9s ease-in-out infinite alternate; animation-delay: 1.8s; }
+@keyframes floatBuilding { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+
+
+/* =========================================== */
+/* HALAMAN DASAR & LOGIN/SURAT */
+/* =========================================== */
+.page-section {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
+}
+/* Login Box Styling */
+.login-box { 
+    background-color: rgba(255, 255, 255, 0.95); 
+    border-radius: 20px; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); 
+    width: 90%; 
+    max-width: 400px; 
+    padding-bottom: 30px; 
+    overflow: hidden; 
+    position: relative; 
+}
+.pin-preview-img { width: 100%; height: 200px; overflow: hidden; border-radius: 20px 20px 0 0; position: relative; }
+.pin-preview-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.photo-overlay-decor { position: absolute; font-size: 2.5em; opacity: 0.8; animation: bounceEmoji 2s ease-in-out infinite alternate; }
+.photo-overlay-decor.decor-right { right: 15px; top: 20px; animation-delay: 0.5s; }
+.photo-overlay-decor:not(.decor-right) { left: 15px; top: 10px; }
+@keyframes bounceEmoji { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+
+.pin-message { margin: 25px 0 20px; font-size: 1.3em; color: #FF69B4; font-weight: bold; animation: pulseText 1.5s ease-in-out infinite alternate; }
+@keyframes pulseText { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.pin-input-display { margin: 15px auto; width: 80%; }
+#password-display { 
+    width: 100%; 
+    padding: 12px; 
+    text-align: center; 
+    font-size: 2.2em; 
+    border: 3px solid #FFC0CB; 
+    border-radius: 10px;
+    background: white; 
+    color: #FF69B4; 
+    font-family: inherit; 
+    letter-spacing: 5px; 
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.keypad { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; 
+    width: 85%; 
+    max-width: 300px; 
+    margin: 25px auto 0; 
+}
+.key { 
+    background-color: #F8BBD0; 
+    color: #E91E63; 
+    border: none; 
+    padding: 18px 0; 
+    border-radius: 12px; 
+    font-size: 1.8em; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: all 0.2s ease-in-out; 
+    font-family: inherit; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.key:active { background-color: #E0509C; color: white; transform: scale(0.95); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); } 
+.key:hover { transform: scale(1.05); } 
+.key.check { background-color: #FF69B4; color: white; }
+.key.backspace { color: #E91E63; background-color: #F8BBD0; }
+#error-message { color: #E91E63; margin-top: 15px; font-size: 1.1em; font-weight: bold; }
+
+/* Letter Box Styling */
+.letter-box {
+    background-color: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    box-sizing: border-box;
+    position: relative; 
+}
+.letter-box h3 { color: #E91E63; font-size: 2.5em; margin-bottom: 10px; }
+.letter-date { color: #FF69B4; font-size: 1.1em; margin-bottom: 20px; }
+#love-letter {
+    width: 100%;
+    height: 300px; 
+    padding: 15px;
+    border: 2px dashed #FFC0CB; 
+    border-radius: 10px;
+    background-color: #FFF9F9; 
+    font-family: 'Airfool', cursive;
+    font-size: 1.2em;
+    color: #616161; 
+    resize: none;
+    box-sizing: border-box;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.letter-box button {
+    background-color: #FF69B4;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 1.3em;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: pulseButton 2s ease-in-out infinite alternate;
+}
+.letter-box button:hover { background-color: #E91E63; transform: scale(1.05); }
+.letter-decor { position: absolute; font-size: 2em; animation: floatDecor 3s ease-in-out infinite alternate; }
+.star-left { top: 10px; left: 10px; animation-delay: 0s; }
+.heart-right { top: 15px; right: 15px; animation-delay: 0.5s; }
+.emoji-bottom { bottom: 10px; right: 10px; animation-delay: 1s; }
+@keyframes floatDecor { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+@keyframes pulseButton { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+
+/* ------------------------------------------- */
+/* HALAMAN GALERI SCRAPBOOK (Vertical Scroll) */
+/* ------------------------------------------- */
+.main-header-content {
+    width: 100%;
+    margin-bottom: 40px;
+    position: relative; 
+    padding-top: 50px; 
+}
+.main-sun {
+    position: relative; 
+    width: 120px; 
+    height: 120px;
+    background: radial-gradient(circle, #FFFFCC 10%, #FFEB3B 70%); 
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 235, 59, 0.7);
+    margin: 0 auto 20px; 
+    z-index: 1; 
+    animation: bounceSunSmall 3.5s ease-in-out infinite alternate;
+}
+@keyframes bounceSunSmall { 0% { transform: translateY(0); } 50% { transform: translateY(5px); } 100% { transform: translateY(0); } }
+
+.scrapbook-gallery-wrapper h2 { 
+    font-size: 2.8em; 
+    color: #E91E63; 
+    margin-bottom: 10px;
+    animation: bounceText 2s ease-in-out infinite;
+}
+.scrapbook-gallery-wrapper .caption-text { 
+    font-size: 1.2em; 
+    color: #FF69B4; 
+    font-weight: bold; 
+    margin-bottom: 30px;
+}
+.header-decor { position: absolute; font-size: 2em; opacity: 0.8; }
+.heart-float { top: -10px; left: 20%; animation: floatDecor 2.5s ease-in-out infinite alternate; animation-delay: 0.2s; }
+.star-spin { top: 5px; right: 15%; animation: spinAndFloat 4s linear infinite, floatDecor 2.8s ease-in-out infinite alternate; animation-delay: 0.7s; }
+@keyframes spinAndFloat { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+
+.scrapbook-gallery-vertical {
+    display: flex;
+    flex-direction: column; 
+    gap: 50px; 
+    width: 100%;
+    max-width: 600px; 
+    padding-bottom: 80px; 
+}
+
+.photo-card-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 250px; 
+}
+
+/* KRITIS: PERBAIKAN DI SINI! position: relative harus ada agar dekorasi dan garis acak menempel! */
+.photo-card {
+    position: relative; 
+    width: 90%; 
+    max-width: 450px; 
+    height: 280px; 
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    background-color: white;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+    z-index: 5; /* Z-index untuk foto utama */
+    
+    top: var(--offset-y, 0px);
+    left: var(--offset-x, 0px);
+    transform: rotate(var(--rotate-deg, 0deg));
+}
+.photo-card:hover { 
+    transform: scale(1.05) rotate(var(--rotate-deg, 0deg)); 
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    z-index: 15; /* Z-index lebih tinggi saat di-hover */
+}
+
+/* Rotasi dan Posisi Acak untuk Setiap Kartu - TETAP SAMA */
+.card-1 { --rotate-deg: -5deg; --offset-y: 20px; --offset-x: -10px;}
+.card-2 { --rotate-deg: 7deg; --offset-y: -15px; --offset-x: 5px;}
+.card-3 { --rotate-deg: -2deg; --offset-y: 10px; --offset-x: 15px;}
+.card-4 { --rotate-deg: 3deg; --offset-y: -5px; --offset-x: -20px;}
+.card-5 { --rotate-deg: -8deg; --offset-y: 25px; --offset-x: 10px;}
+.card-6 { --rotate-deg: 1deg; --offset-y: -20px; --offset-x: -5px;}
+.card-7 { --rotate-deg: -6deg; --offset-y: 18px; --offset-x: 20px;}
+.card-8 { --rotate-deg: 4deg; --offset-y: -10px; --offset-x: -15px;}
+.card-9 { --rotate-deg: -3deg; --offset-y: 5px; --offset-x: 25px;}
+.card-10 { --rotate-deg: 9deg; --offset-y: -25px; --offset-x: 0px;}
+.card-11 { --rotate-deg: -10deg; --offset-y: 15px; --offset-x: -18px;}
+.card-12 { --rotate-deg: 6deg; --offset-y: -8px; --offset-x: 12px;}
+.card-13 { --rotate-deg: -1deg; --offset-y: 22px; --offset-x: -7px;}
+.card-14 { --rotate-deg: 2deg; --offset-y: -12px; --offset-x: 8px;}
+.card-15 { --rotate-deg: -7deg; --offset-y: 30px; --offset-x: -25px;}
+.card-16 { --rotate-deg: 5deg; --offset-y: -3px; --offset-x: 30px;}
+.card-17 { --rotate-deg: -4deg; --offset-y: 13px; --offset-x: -12px;}
+.card-18 { --rotate-deg: 8deg; --offset-y: -18px; --offset-x: 18px;}
+.card-19 { --rotate-deg: -9deg; --offset-y: 28px; --offset-x: -30px;}
+.card-20 { --rotate-deg: 1deg; --offset-y: -7px; --offset-x: 22px;}
+.card-21 { --rotate-deg: -3deg; --offset-y: 17px; --offset-x: -8px;}
+
+/* Frame dan Image - TETAP SAMA */
+.frame {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 5px solid #F06292;
+    box-sizing: border-box;
+}
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Dekorasi Kecil di Atas Foto (Emoji) - TETAP SAMA */
+.decor { 
+    position: absolute; 
+    font-size: 1.5em; 
+    opacity: 0.9; 
+    animation: floatDecor 3s ease-in-out infinite alternate; 
+    z-index: 10; 
+}
+.decor-1 { top: -10px; left: 10px; } 
+.decor-2 { bottom: -15px; right: 20px; animation-delay: 0.5s; }
+.decor-3 { top: 5px; right: -5px; animation-delay: 1s; }
+.decor-4 { bottom: 10px; left: -10px; animation-delay: 1.5s; }
+.decor-5 { top: -20px; left: 50%; transform: translateX(-50%); animation-delay: 2s;}
+.decor-6 { bottom: -5px; left: 10px; animation-delay: 2.5s; }
+.decor-7 { top: -5px; right: 30px; animation-delay: 3s; }
+.decor-8 { bottom: -20px; right: 5px; animation-delay: 3.5s; }
+.decor-9 { top: 10px; left: -5px; animation-delay: 4s; }
+.decor-10 { bottom: 0px; left: 20px; animation-delay: 4.5s; }
+.decor-11 { top: -15px; right: 10px; animation-delay: 5s; }
+.decor-12 { bottom: 5px; left: 30px; animation-delay: 5.5s; }
+.decor-13 { top: 0px; left: 5px; animation-delay: 6s; }
+.decor-14 { bottom: -10px; right: 40px; animation-delay: 6.5s; }
+.decor-15 { top: -10px; right: 0px; animation-delay: 7s; }
+.decor-16 { bottom: -5px; left: -5px; animation-delay: 7.5s; }
+.decor-17 { top: 20px; left: 15px; animation-delay: 8s; }
+.decor-18 { bottom: 15px; right: 10px; animation-delay: 8.5s; }
+.decor-19 { top: -25px; left: 30px; animation-delay: 9s; }
+.decor-20 { bottom: -25px; left: 50%; transform: translateX(-50%); animation-delay: 9.5s; }
+.decor-21 { top: 10px; right: -15px; animation-delay: 10s; }
+
+/* Garis Bergerak (Acak) - TETAP SAMA */
+.random-line {
+    position: absolute;
+    width: 2px;
+    background: #FF69B4;
+    opacity: 0.6;
+    z-index: 4;
+    animation: lineWave 4s ease-in-out infinite alternate;
+}
+/* ... (line-1 sampai line-42 - TETAP SAMA) ... */
+@keyframes lineWave {
+    0% { transform: scaleY(1); opacity: 0.6; }
+    50% { transform: scaleY(0.5); opacity: 0.8; }
+    100% { transform: scaleY(1); opacity: 0.6; }
+}
+
+
+/* =========================================== */
+/* FOTO-FOTO KECIL BERTERBANGAN (FIXED & DI DEPAN) */
+/* =========================================== */
+.flying-miniphoto {
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    
+    width: 60px; 
+    height: 60px;
+    border-radius: 50%; 
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); 
+    
+    animation: flyRandomly 25s linear infinite; 
+    
+    z-index: 1000; 
+    opacity: 0;
+    border: 3px solid #FFC0CB; 
+    transform: translate(var(--start-x, -30vw), var(--start-y, -30vh)) scale(0.5);
+}
+
+/* Mengatur Posisi Awal Acak dan Delay untuk Setiap Foto Kecil - TETAP SAMA */
+.mini-1 { animation-delay: 0s; --start-x: -35vw; --start-y: -40vh; }
+.mini-2 { animation-delay: 1.2s; --start-x: 40vw; --start-y: -20vh; }
+.mini-3 { animation-delay: 2.4s; --start-x: -15vw; --start-y: 50vh; }
+.mini-4 { animation-delay: 3.6s; --start-x: 50vw; --start-y: 30vh; }
+.mini-5 { animation-delay: 4.8s; --start-x: -45vw; --start-y: 10vh; }
+.mini-6 { animation-delay: 6s; --start-x: 25vw; --start-y: 60vh; }
+.mini-7 { animation-delay: 7.2s; --start-x: 10vw; --start-y: -50vh; }
+.mini-8 { animation-delay: 8.4s; --start-x: -20vw; --start-y: -10vh; }
+.mini-9 { animation-delay: 9.6s; --start-x: 35vw; --start-y: 5vh; }
+.mini-10 { animation-delay: 10.8s; --start-x: -5vw; --start-y: 40vh; }
+.mini-11 { animation-delay: 12s; --start-x: -50vw; --start-y: -25vh; }
+.mini-12 { animation-delay: 13.2s; --start-x: 30vw; --start-y: -5vh; }
+.mini-13 { animation-delay: 14.4s; --start-x: -10vw; --start-y: 35vh; }
+.mini-14 { animation-delay: 15.6s; --start-x: 45vw; --start-y: 15vh; }
+.mini-15 { animation-delay: 16.8s; --start-x: -25vw; --start-y: 5vh; }
+.mini-16 { animation-delay: 18s; --start-x: 15vw; --start-y: -35vh; }
+.mini-17 { animation-delay: 19.2s; --start-x: -5vw; --start-y: 60vh; }
+.mini-18 { animation-delay: 20.4s; --start-x: 55vw; --start-y: -10vh; }
+.mini-19 { animation-delay: 21.6s; --start-x: -30vw; --start-y: 20vh; }
+.mini-20 { animation-delay: 22.8s; --start-x: 0vw; --start-y: -40vh; }
+.mini-21 { animation-delay: 24s; --start-x: 30vw; --start-y: 40vh; }
+
+/* Animasi flyRandomly: Dari ATAS ke BAWAH */
+@keyframes flyRandomly {
+    0% { transform: translate(var(--start-x, 0), -100vh) scale(0.5) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; transform: translate(calc(var(--start-x, 0) + 10vw), -50vh) scale(1.0) rotate(20deg); }
+    60% { transform: translate(calc(var(--start-x, 0) + 30vw), 20vh) scale(0.9) rotate(60deg); }
+    100% { transform: translate(calc(var(--start-x, 0) + 50vw), 100vh) scale(0.5) rotate(100deg); opacity: 0; }
+}
+
+/* Keyframe: flyRandomlyReverse (Dari Bawah ke Atas) */
+@keyframes flyRandomlyReverse {
+    0% { transform: translate(var(--start-x, 0), 100vh) scale(0.5) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; transform: translate(calc(var(--start-x, 0) - 10vw), 50vh) scale(1.0) rotate(-20deg); }
+    60% { transform: translate(calc(var(--start-x, 0) - 30vw), -20vh) scale(0.9) rotate(-60deg); }
+    100% { transform: translate(calc(var(--start-x, 0) - 50vw), -100vh) scale(0.5) rotate(-100deg); opacity: 0; }
+}
+
+/* Menerapkan animasi terbalik ke beberapa foto mini */
+.mini-2, .mini-5, .mini-8, .mini-11, .mini-14, .mini-17, .mini-20 {
+    animation-name: flyRandomlyReverse;
+}
+
+
+/* =========================================== */
+/* GLOBAL FLYING ELEMENTS (Emoji Berjatuhan) */
+/* =========================================== */
+
+/* Container baru untuk emoji jatuh agar z-index lebih mudah diatur */
+.falling-emoji-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 950; /* Di atas kartu foto, di bawah foto mini */
+}
+
+/* Style untuk elemen emoji yang dibuat oleh JavaScript */
+.falling-emoji-item {
+    position: absolute;
+    font-size: 1.5em; /* Ukuran dasar */
+    opacity: 0;
+    animation: fallAndRotate 
